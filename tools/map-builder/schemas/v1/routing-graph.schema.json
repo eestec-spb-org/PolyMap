@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.polymap.invalid/map-package/v1/routing-graph.schema.json",
+  "title": "PolyMap v1: graph for client routing",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "main_entrance_node_id": {
+      "$ref": "common.schema.json#/$defs/localId"
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "node_id": {
+            "$ref": "common.schema.json#/$defs/localId"
+          },
+          "floor_id": {
+            "$ref": "common.schema.json#/$defs/floorId"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "entrance",
+              "door",
+              "junction",
+              "stairs",
+              "elevator"
+            ]
+          },
+          "coordinates": {
+            "$ref": "common.schema.json#/$defs/position"
+          }
+        },
+        "required": [
+          "node_id",
+          "floor_id",
+          "kind",
+          "coordinates"
+        ]
+      }
+    },
+    "edges": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "edge_id": {
+            "$ref": "common.schema.json#/$defs/localId"
+          },
+          "from_node_id": {
+            "$ref": "common.schema.json#/$defs/localId"
+          },
+          "to_node_id": {
+            "$ref": "common.schema.json#/$defs/localId"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "corridor",
+              "door",
+              "stairs",
+              "elevator"
+            ]
+          },
+          "length_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "bidirectional": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "edge_id",
+          "from_node_id",
+          "to_node_id",
+          "kind",
+          "length_m",
+          "bidirectional"
+        ]
+      }
+    }
+  },
+  "required": [
+    "main_entrance_node_id",
+    "nodes",
+    "edges"
+  ]
+}

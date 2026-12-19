@@ -1,0 +1,45 @@
+{
+  "package_kind": "draft",
+  "schema_version": 1,
+  "building_id": "d3f61a5a-38bb-4a2a-a394-3303ed911954",
+  "building_code": "DEMO",
+  "building_name": "Синтетический тестовый корпус",
+  "floors": [
+    {
+      "floor_id": "F01",
+      "label": "1 этаж",
+      "order": 1,
+      "level_kind": "floor",
+      "path": "floors/F01.geojson"
+    },
+    {
+      "floor_id": "F02",
+      "label": "2 этаж",
+      "order": 2,
+      "level_kind": "floor",
+      "path": "floors/F02.geojson"
+    }
+  ],
+  "files": [
+    {
+      "path": "floors/F01.geojson",
+      "size_bytes": 3719,
+      "sha256": "c22179863390f5ad958eecadd6b57b78a8e349c02a8035132d2f9f9617828905"
+    },
+    {
+      "path": "floors/F02.geojson",
+      "size_bytes": 4568,
+      "sha256": "1413361566d1e5bb5ddf1bb78c392fe0450953afdf47783586c476210f92a783"
+    },
+    {
+      "path": "places.json",
+      "size_bytes": 1173,
+      "sha256": "d12194ea4d6309b95f89722be4480d91158404b43d0df508044769f23c52fd93"
+    },
+    {
+      "path": "routing_graph.json",
+      "size_bytes": 2946,
+      "sha256": "f3e7241befee02f7c6973a6d8f5343e15af7df4710a441815f0b1e7ec2b3d444"
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "f01-outline",
+      "properties": {
+        "floor_id": "F01",
+        "kind": "floor_outline"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              30.0,
+              60.0
+            ],
+            [
+              30.000322581,
+              60.0
+            ],
+            [
+              30.000322581,
+              60.00010772
+            ],
+            [
+              30.0,
+              60.00010772
+            ],
+            [
+              30.0,
+              60.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "f01-corridor",
+      "properties": {
+        "floor_id": "F01",
+        "kind": "corridor"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              30.0,
+              60.000035907
+            ],
+            [
+              30.000322581,
+              60.000035907
+            ],
+            [
+              30.000322581,
+              60.000071813
+            ],
+            [
+              30.0,
+              60.000071813
+            ],
+            [
+              30.0,
+              60.000035907
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "f01-room101",
+      "properties": {
+        "floor_id": "F01",
+        "kind": "room",
+        "place_id": "00a549d3-e39a-5528-a1e8-62909253e639"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              30.000071685,
+              60.000071813
+            ],
+            [
+              30.000143369,
+              60.000071813
+            ],
+            [
+              30.000143369,
+              60.00010772
+            ],
+            [
+              30.000071685,
+              60.00010772
+            ],
+            [
+              30.000071685,
+              60.000071813
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "f01-entrance",
+      "properties": {
+        "floor_id": "F01",
+        "kind": "entrance"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.0,
+          60.00005386
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "f01-door101",
+      "properties": {
+        "floor_id": "F01",
+        "kind": "door"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.000107527,
+          60.000071813
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "f01-wall101-left",
+      "properties": {
+        "floor_id": "F01",
+        "kind": "wall"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            30.000071685,
+            60.000071813
+          ],
+          [
+            30.000100358,
+            60.000071813
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "f01-wall101-right",
+      "properties": {
+        "floor_id": "F01",
+        "kind": "wall"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            30.000114695,
+            60.000071813
+          ],
+          [
+            30.000143369,
+            60.000071813
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "f01-stairs",
+      "properties": {
+        "floor_id": "F01",
+        "kind": "stairs"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.000215054,
+          60.00005386
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "description": "Synthetic test cases, not real campus data. Cost model: length_m.",
+  "routes": [
+    {
+      "name": "room101",
+      "from_node_id": "n_f01_entrance",
+      "to_place_id": "00a549d3-e39a-5528-a1e8-62909253e639",
+      "expected_status": "ok",
+      "expected_edge_ids": [
+        "e_001",
+        "e_002"
+      ],
+      "expected_length_m": 8
+    },
+    {
+      "name": "room201",
+      "from_node_id": "n_f01_entrance",
+      "to_place_id": "ccaa115f-64d3-59b4-b36c-9ecda981e510",
+      "expected_status": "ok",
+      "expected_edge_ids": [
+        "e_001",
+        "e_003",
+        "e_004",
+        "e_005",
+        "e_006"
+      ],
+      "expected_length_m": 25
+    },
+    {
+      "name": "room202_unroutable",
+      "from_node_id": "n_f01_entrance",
+      "to_place_id": "9eeee585-3af8-521f-b1e9-30b518354532",
+      "expected_status": "no_route"
+    },
+    {
+      "name": "one_way_reverse",
+      "from_node_id": "n_f02_door201",
+      "to_node_id": "n_f01_entrance",
+      "expected_status": "no_route"
+    }
+  ]
+}

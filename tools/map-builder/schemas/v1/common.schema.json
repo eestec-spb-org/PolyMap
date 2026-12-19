@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.polymap.invalid/map-package/v1/common.schema.json",
+  "title": "PolyMap v1: shared definitions",
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "format": "uuid",
+      "minLength": 36,
+      "maxLength": 36
+    },
+    "placeUuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "format": "uuid",
+      "minLength": 36,
+      "maxLength": 36
+    },
+    "buildingCode": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9_-]{0,31}$",
+      "maxLength": 32
+    },
+    "localId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,95}$",
+      "maxLength": 96
+    },
+    "floorId": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{0,31}$",
+      "maxLength": 32
+    },
+    "floorPath": {
+      "type": "string",
+      "pattern": "^floors/[A-Z][A-Z0-9_-]{0,31}\\.geojson$",
+      "maxLength": 47
+    },
+    "mapVersionId": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,18}$",
+      "maxLength": 19,
+      "description": "Decimal string; semantic validation limits value to positive PostgreSQL bigint."
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "position": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        }
+      ],
+      "items": false,
+      "description": "GeoJSON / WGS 84 [longitude, latitude] in decimal degrees."
+    },
+    "floor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "floor_id": {
+          "$ref": "#/$defs/floorId"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "order": {
+          "type": "integer",
+          "minimum": -2147483648,
+          "maximum": 2147483647
+        },
+        "level_kind": {
+          "type": "string",
+          "enum": [
+            "floor",
+            "transition"
+          ],
+          "description": "Ordinary selectable floor or intermediate navigation level."
+        },
+        "path": {
+          "$ref": "#/$defs/floorPath"
+        }
+      },
+      "required": [
+        "floor_id",
+        "label",
+        "order",
+        "level_kind",
+        "path"
+      ]
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/floorPath"
+            },
+            {
+              "const": "places.json"
+            },
+            {
+              "const": "routing_graph.json"
+            }
+          ]
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "path",
+        "size_bytes",
+        "sha256"
+      ]
+    }
+  }
+}

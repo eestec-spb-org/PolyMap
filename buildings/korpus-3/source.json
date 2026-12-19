@@ -1,0 +1,11 @@
+{
+  "building_code": "K3",
+  "ifc_workspace": {
+    "repository": "https://github.com/eestec-spb-org/bonsai-ifc-workspace",
+    "revision": "7ebedcdfe3c77bdd9e8b5306e69f858bcd255fb3",
+    "ifc_path": "buildings/korpus-3/model/current/korpus-3.ifc",
+    "classification_path": "buildings/korpus-3/classification/room-types.json",
+    "navigation_path": null
+  },
+  "floor_ids": ["L1", "L2"]
+}

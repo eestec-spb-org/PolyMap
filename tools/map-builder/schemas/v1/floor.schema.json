@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.polymap.invalid/map-package/v1/floor.schema.json",
+  "title": "PolyMap v1: floor GeoJSON FeatureCollection",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "const": "FeatureCollection"
+    },
+    "features": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "const": "Feature"
+          },
+          "id": {
+            "$ref": "common.schema.json#/$defs/localId"
+          },
+          "properties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "floor_id": {
+                "$ref": "common.schema.json#/$defs/floorId"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "floor_outline",
+                  "wall",
+                  "room",
+                  "corridor",
+                  "door",
+                  "entrance",
+                  "stairs",
+                  "elevator"
+                ]
+              },
+              "place_id": {
+                "$ref": "common.schema.json#/$defs/placeUuid"
+              }
+            },
+            "required": [
+              "floor_id",
+              "kind"
+            ]
+          },
+          "geometry": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/point"
+              },
+              {
+                "$ref": "#/$defs/line"
+              },
+              {
+                "$ref": "#/$defs/polygon"
+              },
+              {
+                "$ref": "#/$defs/multiPolygon"
+              }
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "properties",
+          "geometry"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "properties": {
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "floor_outline",
+                        "room",
+                        "corridor"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "geometry": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/polygon"
+                    },
+                    {
+                      "$ref": "#/$defs/multiPolygon"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "properties": {
+                  "properties": {
+                    "kind": {
+                      "const": "wall"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "geometry": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/line"
+                    },
+                    {
+                      "$ref": "#/$defs/polygon"
+                    },
+                    {
+                      "$ref": "#/$defs/multiPolygon"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "properties": {
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "door",
+                        "entrance"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "geometry": {
+                  "$ref": "#/$defs/point"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "properties": {
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "stairs",
+                        "elevator"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "geometry": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/point"
+                    },
+                    {
+                      "$ref": "#/$defs/polygon"
+                    },
+                    {
+                      "$ref": "#/$defs/multiPolygon"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "type",
+    "features"
+  ],
+  "$defs": {
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "Point"
+        },
+        "coordinates": {
+          "$ref": "common.schema.json#/$defs/position"
+        }
+      },
+      "required": [
+        "type",
+        "coordinates"
+      ]
+    },
+    "line": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "LineString"
+        },
+        "coordinates": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "common.schema.json#/$defs/position"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "coordinates"
+      ]
+    },
+    "polygon": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "Polygon"
+        },
+        "coordinates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 4,
+            "items": {
+              "$ref": "common.schema.json#/$defs/position"
+            }
+          }
+        }
+      },
+      "required": [
+        "type",
+        "coordinates"
+      ]
+    },
+    "multiPolygon": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "MultiPolygon"
+        },
+        "coordinates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "array",
+              "minItems": 4,
+              "items": {
+                "$ref": "common.schema.json#/$defs/position"
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "type",
+        "coordinates"
+      ]
+    }
+  }
+}

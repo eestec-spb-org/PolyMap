@@ -1,0 +1,46 @@
+{
+  "places": [
+    {
+      "place_id": "00a549d3-e39a-5528-a1e8-62909253e639",
+      "source_key": "demo_f01_101",
+      "floor_id": "F01",
+      "name": "Тестовая аудитория 101",
+      "room_number": "101",
+      "category": "classroom",
+      "department": null,
+      "coordinates": [
+        30.000107527,
+        60.000089767
+      ],
+      "route_node_id": "n_f01_door101"
+    },
+    {
+      "place_id": "ccaa115f-64d3-59b4-b36c-9ecda981e510",
+      "source_key": "demo_f02_201",
+      "floor_id": "F02",
+      "name": "Тестовая аудитория 201",
+      "room_number": "201",
+      "category": "classroom",
+      "department": null,
+      "coordinates": [
+        30.00016129,
+        60.000089767
+      ],
+      "route_node_id": "n_f02_door201"
+    },
+    {
+      "place_id": "9eeee585-3af8-521f-b1e9-30b518354532",
+      "source_key": "demo_f02_202",
+      "floor_id": "F02",
+      "name": "Тестовая аудитория 202",
+      "room_number": "202",
+      "category": "classroom",
+      "department": null,
+      "coordinates": [
+        30.000268817,
+        60.000089767
+      ],
+      "route_node_id": null
+    }
+  ]
+}

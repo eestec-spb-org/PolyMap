@@ -1,0 +1,143 @@
+{
+  "main_entrance_node_id": "n_f01_entrance",
+  "nodes": [
+    {
+      "node_id": "n_f01_entrance",
+      "floor_id": "F01",
+      "kind": "entrance",
+      "coordinates": [
+        30.0,
+        60.00005386
+      ]
+    },
+    {
+      "node_id": "n_f01_junction",
+      "floor_id": "F01",
+      "kind": "junction",
+      "coordinates": [
+        30.000107527,
+        60.00005386
+      ]
+    },
+    {
+      "node_id": "n_f01_door101",
+      "floor_id": "F01",
+      "kind": "door",
+      "coordinates": [
+        30.000107527,
+        60.000071813
+      ]
+    },
+    {
+      "node_id": "n_f01_stairs",
+      "floor_id": "F01",
+      "kind": "stairs",
+      "coordinates": [
+        30.000215054,
+        60.00005386
+      ]
+    },
+    {
+      "node_id": "n_f01_detour",
+      "floor_id": "F01",
+      "kind": "junction",
+      "coordinates": [
+        30.000107527,
+        60.000044883
+      ]
+    },
+    {
+      "node_id": "n_f02_stairs",
+      "floor_id": "F02",
+      "kind": "stairs",
+      "coordinates": [
+        30.000215054,
+        60.00005386
+      ]
+    },
+    {
+      "node_id": "n_f02_junction",
+      "floor_id": "F02",
+      "kind": "junction",
+      "coordinates": [
+        30.00016129,
+        60.00005386
+      ]
+    },
+    {
+      "node_id": "n_f02_door201",
+      "floor_id": "F02",
+      "kind": "door",
+      "coordinates": [
+        30.00016129,
+        60.000071813
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "e_001",
+      "from_node_id": "n_f01_entrance",
+      "to_node_id": "n_f01_junction",
+      "kind": "corridor",
+      "length_m": 6,
+      "bidirectional": true
+    },
+    {
+      "edge_id": "e_002",
+      "from_node_id": "n_f01_junction",
+      "to_node_id": "n_f01_door101",
+      "kind": "door",
+      "length_m": 2,
+      "bidirectional": true
+    },
+    {
+      "edge_id": "e_003",
+      "from_node_id": "n_f01_junction",
+      "to_node_id": "n_f01_stairs",
+      "kind": "corridor",
+      "length_m": 6,
+      "bidirectional": true
+    },
+    {
+      "edge_id": "e_004",
+      "from_node_id": "n_f01_stairs",
+      "to_node_id": "n_f02_stairs",
+      "kind": "stairs",
+      "length_m": 8,
+      "bidirectional": true
+    },
+    {
+      "edge_id": "e_005",
+      "from_node_id": "n_f02_stairs",
+      "to_node_id": "n_f02_junction",
+      "kind": "corridor",
+      "length_m": 3,
+      "bidirectional": true
+    },
+    {
+      "edge_id": "e_006",
+      "from_node_id": "n_f02_junction",
+      "to_node_id": "n_f02_door201",
+      "kind": "door",
+      "length_m": 2,
+      "bidirectional": false
+    },
+    {
+      "edge_id": "e_007",
+      "from_node_id": "n_f01_entrance",
+      "to_node_id": "n_f01_detour",
+      "kind": "corridor",
+      "length_m": 6.1,
+      "bidirectional": true
+    },
+    {
+      "edge_id": "e_008",
+      "from_node_id": "n_f01_detour",
+      "to_node_id": "n_f01_stairs",
+      "kind": "corridor",
+      "length_m": 6.1,
+      "bidirectional": true
+    }
+  ]
+}

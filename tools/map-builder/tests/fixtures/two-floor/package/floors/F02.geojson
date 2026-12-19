@@ -1,0 +1,240 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "f02-outline",
+      "properties": {
+        "floor_id": "F02",
+        "kind": "floor_outline"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              30.0,
+              60.0
+            ],
+            [
+              30.000322581,
+              60.0
+            ],
+            [
+              30.000322581,
+              60.00010772
+            ],
+            [
+              30.0,
+              60.00010772
+            ],
+            [
+              30.0,
+              60.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "f02-corridor",
+      "properties": {
+        "floor_id": "F02",
+        "kind": "corridor"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              30.0,
+              60.000035907
+            ],
+            [
+              30.000322581,
+              60.000035907
+            ],
+            [
+              30.000322581,
+              60.000071813
+            ],
+            [
+              30.0,
+              60.000071813
+            ],
+            [
+              30.0,
+              60.000035907
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "f02-room201",
+      "properties": {
+        "floor_id": "F02",
+        "kind": "room",
+        "place_id": "ccaa115f-64d3-59b4-b36c-9ecda981e510"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              30.000125448,
+              60.000071813
+            ],
+            [
+              30.000197133,
+              60.000071813
+            ],
+            [
+              30.000197133,
+              60.00010772
+            ],
+            [
+              30.000125448,
+              60.00010772
+            ],
+            [
+              30.000125448,
+              60.000071813
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "f02-room202",
+      "properties": {
+        "floor_id": "F02",
+        "kind": "room",
+        "place_id": "9eeee585-3af8-521f-b1e9-30b518354532"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              30.000232975,
+              60.000071813
+            ],
+            [
+              30.000304659,
+              60.000071813
+            ],
+            [
+              30.000304659,
+              60.00010772
+            ],
+            [
+              30.000232975,
+              60.00010772
+            ],
+            [
+              30.000232975,
+              60.000071813
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "f02-door201",
+      "properties": {
+        "floor_id": "F02",
+        "kind": "door"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.00016129,
+          60.000071813
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "f02-wall201-left",
+      "properties": {
+        "floor_id": "F02",
+        "kind": "wall"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            30.000125448,
+            60.000071813
+          ],
+          [
+            30.000154122,
+            60.000071813
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "f02-wall201-right",
+      "properties": {
+        "floor_id": "F02",
+        "kind": "wall"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            30.000168459,
+            60.000071813
+          ],
+          [
+            30.000197133,
+            60.000071813
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "f02-wall202",
+      "properties": {
+        "floor_id": "F02",
+        "kind": "wall"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            30.000232975,
+            60.000071813
+          ],
+          [
+            30.000304659,
+            60.000071813
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "f02-stairs",
+      "properties": {
+        "floor_id": "F02",
+        "kind": "stairs"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.000215054,
+          60.00005386
+        ]
+      }
+    }
+  ]
+}
